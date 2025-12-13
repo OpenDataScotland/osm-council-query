@@ -1,0 +1,255 @@
+/**
+ * Custom CSS for Scottish Council OSM Query
+ * Using CSS custom properties for theming
+ */
+
+:root {
+	--primary-color: #0d6efd;
+	--secondary-color: #6c757d;
+	--success-color: #198754;
+	--danger-color: #dc3545;
+	--warning-color: #ffc107;
+	--info-color: #0dcaf0;
+	--light-color: #f8f9fa;
+	--dark-color: #212529;
+	
+	--border-radius: 0.375rem;
+	--transition-speed: 0.3s;
+	
+	--sidebar-width: 300px;
+	--navbar-height: 56px;
+}
+
+/* Reset and Base */
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html, body {
+	height: 100%;
+	overflow: hidden;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Layout */
+main.container-fluid {
+	padding: 0;
+	height: calc(100vh - var(--navbar-height));
+}
+
+main.container-fluid > .row {
+	margin: 0;
+	height: 100%;
+}
+
+/* Sidebar */
+.sidebar {
+	height: 100%;
+	overflow-y: auto;
+	padding: 0;
+	box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar h5 {
+	color: var(--dark-color);
+	font-weight: 600;
+}
+
+.sidebar h6 {
+	color: var(--secondary-color);
+	font-size: 0.875rem;
+	font-weight: 600;
+	margin-bottom: 0.5rem;
+}
+
+.sidebar .small {
+	font-size: 0.875rem;
+	color: var(--secondary-color);
+}
+
+/* Map Container */
+.map-container {
+	position: relative;
+	height: 100%;
+	padding: 0;
+}
+
+#map {
+	width: 100%;
+	height: 100%;
+	z-index: 1;
+}
+
+/* Loading Overlay */
+.loading-overlay {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: rgba(255, 255, 255, 0.9);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	z-index: 1000;
+	transition: opacity var(--transition-speed) ease-in-out;
+}
+
+.loading-overlay.hidden {
+	opacity: 0;
+	pointer-events: none;
+}
+
+.loading-overlay p {
+	margin-top: 1rem;
+	color: var(--secondary-color);
+	font-weight: 500;
+}
+
+/* Form Elements */
+.form-select,
+.btn {
+	transition: all var(--transition-speed) ease;
+}
+
+.form-select:focus {
+	border-color: var(--primary-color);
+	box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.btn:disabled {
+	cursor: not-allowed;
+	opacity: 0.65;
+}
+
+/* Info and Error Panels */
+.alert {
+	font-size: 0.875rem;
+	border-radius: var(--border-radius);
+}
+
+.alert-heading {
+	font-size: 0.95rem;
+	margin-bottom: 0.5rem;
+}
+
+#councilInfo,
+#errorMessage {
+	font-size: 0.875rem;
+	margin-bottom: 0;
+}
+
+/* Leaflet Customizations */
+.leaflet-popup-content-wrapper {
+	border-radius: var(--border-radius);
+	box-shadow: 0 3px 14px rgba(0, 0, 0, 0.4);
+}
+
+.leaflet-popup-content {
+	margin: 0.875rem;
+	font-size: 0.875rem;
+}
+
+.leaflet-popup-content h6 {
+	margin-bottom: 0.5rem;
+	color: var(--dark-color);
+	font-weight: 600;
+}
+
+/* Council Boundary Styles */
+.council-boundary {
+	fill: var(--primary-color);
+	fill-opacity: 0.2;
+	stroke: var(--primary-color);
+	stroke-width: 2;
+	stroke-opacity: 0.8;
+}
+
+.council-boundary:hover {
+	fill-opacity: 0.3;
+	stroke-width: 3;
+}
+
+/* Responsive Design - Mobile First */
+@media (max-width: 767.98px) {
+	.sidebar {
+		height: auto;
+		max-height: 40vh;
+		border-bottom: 1px solid #dee2e6;
+		box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+	}
+	
+	.map-container {
+		height: calc(100vh - var(--navbar-height) - 40vh);
+	}
+	
+	.sidebar .p-3 {
+		padding: 1rem !important;
+	}
+	
+	.sidebar h5 {
+		font-size: 1rem;
+		margin-bottom: 0.75rem !important;
+	}
+}
+
+@media (min-width: 768px) {
+	.sidebar {
+		position: sticky;
+		top: 0;
+	}
+}
+
+/* Dark Mode Support (Optional) */
+@media (prefers-color-scheme: dark) {
+	:root {
+		--light-color: #212529;
+		--dark-color: #f8f9fa;
+	}
+}
+
+/* Utility Classes */
+.text-muted {
+	color: var(--secondary-color) !important;
+}
+
+.cursor-pointer {
+	cursor: pointer;
+}
+
+/* Animation */
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(-10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.fade-in {
+	animation: fadeIn var(--transition-speed) ease-in-out;
+}
+
+/* Scrollbar Customization (WebKit) */
+.sidebar::-webkit-scrollbar {
+	width: 8px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+	background: var(--light-color);
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+	background: var(--secondary-color);
+	border-radius: 4px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+	background: var(--dark-color);
+}
